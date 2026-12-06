@@ -415,10 +415,8 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
         <strong style="font-size:14px">住宿日期 — 先点入住日，再点退房日</strong>
         <div id="stayCal"></div>
         <div class="staySummary" id="staySummary"></div>
-        <div class="formgrid">
-          <label>入住时间<input id="inTime" type="time" required></label>
-          <label>退房时间<input id="outTime" type="time" required></label>
-        </div>
+        <!-- Times are not asked for: new bookings use the opening / closing time from Settings; edits keep the saved times. -->
+        <div hidden><input id="inTime" type="time"><input id="outTime" type="time"></div>
         <input type="hidden" name="Check in"><input type="hidden" name="Check out">
       </div>
       <label>状态<select name="Status"><option value="Booked">已预订</option><option value="Checked in">已入住</option><option value="Checked out">已退房</option><option value="Cancelled">已取消</option></select></label>
@@ -1161,7 +1159,6 @@ form.onsubmit = async e => {
   $('save').disabled = true;
   try {
     if (!stayStart || !stayEnd) throw Error('请在日历上选择住宿日期：先点入住日，再点退房日。');
-    if (!$('inTime').value || !$('outTime').value) throw Error('请填写入住和退房时间。');
     const input = Object.fromEntries(new FormData(form));
     input.ID = draftId;
     input.Version = editing?.Version || 0;
