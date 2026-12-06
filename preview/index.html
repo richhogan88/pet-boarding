@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <script>window.API_URL = "https://script.google.com/macros/s/AKfycbx7VSeg2mhxGHB8Gw9rrsh3702tHs1-WTcvKBd3-Ui6Zz9I-i897I2GFNNXVWrDyhuOYQ/exec";</script>
 <meta charset="utf-8">
@@ -190,7 +190,8 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
 .error{color:#a02b25;white-space:pre-wrap}
 .found{display:grid;gap:6px;margin-top:6px}
 .found button{justify-content:flex-start;text-align:left;font-weight:400}
-.linked{background:#e5f4ed;border-radius:8px;padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.linked{background:#e5f4ed;border-radius:8px;padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.formgrid>*{min-width:0}
 .sizes{display:flex;gap:14px;flex-wrap:wrap}
 .sizes label{display:flex;gap:6px;align-items:center;font-weight:400}
 .sizes input{min-height:0}
@@ -249,50 +250,50 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
 </head>
 <body>
 <header>
-  <div class="brand"><h1>Pettie Pet</h1><small>Bookings & cage availability</small></div>
+  <div class="brand"><h1>Pettie Pet</h1><small>预订与笼位管理</small></div>
   <div class="hdrActions">
-    <button id="new" class="primary hdrNew">+ New<span class="hideSm">&nbsp;booking</span></button>
-    <button id="refresh" class="iconBtn" aria-label="Refresh" title="Refresh">↻</button>
+    <button id="new" class="primary hdrNew">+ <span class="hideSm">新</span>预订</button>
+    <button id="refresh" class="iconBtn" aria-label="刷新" title="刷新">↻</button>
   </div>
 </header>
-<nav class="views" id="views" aria-label="Sections">
-  <button data-view="today" class="selected"><span class="ico" aria-hidden="true">🏠</span><span>Today</span></button>
-  <button data-view="cages"><span class="ico" aria-hidden="true">🐕</span><span>Cages</span></button>
-  <button data-view="bookings"><span class="ico" aria-hidden="true">📋</span><span>Bookings</span></button>
-  <button data-view="customers"><span class="ico" aria-hidden="true">👤</span><span>Customers</span></button>
-  <button data-view="reports"><span class="ico" aria-hidden="true">📊</span><span>Reports</span></button>
-  <button data-view="manage"><span class="ico" aria-hidden="true">⚙️</span><span>Settings</span></button>
+<nav class="views" id="views" aria-label="栏目">
+  <button data-view="today" class="selected"><span class="ico" aria-hidden="true">🏠</span><span>今天</span></button>
+  <button data-view="cages"><span class="ico" aria-hidden="true">🐕</span><span>笼位</span></button>
+  <button data-view="bookings"><span class="ico" aria-hidden="true">📋</span><span>预订</span></button>
+  <button data-view="customers"><span class="ico" aria-hidden="true">👤</span><span>顾客</span></button>
+  <button data-view="reports"><span class="ico" aria-hidden="true">📊</span><span>报表</span></button>
+  <button data-view="manage"><span class="ico" aria-hidden="true">⚙️</span><span>设置</span></button>
 </nav>
 <main>
-  <div id="notice" role="status">Loading bookings…</div>
+  <div id="notice" role="status">正在加载预订…</div>
 
   <!-- TODAY + CAGES -->
   <!-- Date bar: shared by the Today and Cages tabs, so both always show the same day -->
   <section data-panel="today cages">
     <div class="dateBar">
-      <button type="button" class="calNav" id="dayPrev" aria-label="Previous day">‹</button>
+      <button type="button" class="calNav" id="dayPrev" aria-label="前一天">‹</button>
       <div class="dayRow">
-        <button type="button" class="dayPick" id="dayPick" aria-haspopup="dialog" aria-expanded="false" title="Choose a date"><h2 id="todayTitle">Today</h2><span class="calIcon" aria-hidden="true">📅</span></button>
+        <button type="button" class="dayPick" id="dayPick" aria-haspopup="dialog" aria-expanded="false" title="选择日期"><h2 id="todayTitle">今天</h2><span class="calIcon" aria-hidden="true">📅</span></button>
         <div class="calPop" id="dayCalPop" hidden><div id="dayCal"></div></div>
       </div>
-      <button type="button" class="calNav" id="dayNext" aria-label="Next day">›</button>
+      <button type="button" class="calNav" id="dayNext" aria-label="后一天">›</button>
     </div>
-    <div class="backRow"><button type="button" class="small" id="backToday" hidden>Back to today</button></div>
+    <div class="backRow"><button type="button" class="small" id="backToday" hidden>回到今天</button></div>
 
   </section>
 
   <!-- TODAY: summary of the day -->
   <section data-panel="today">
     <div class="stats">
-      <button type="button" class="stat in" data-jump="inCard"><span>Check-ins</span><strong id="inCount">0</strong></button>
-      <button type="button" class="stat out" data-jump="outCard"><span>Check-outs</span><strong id="outCount">0</strong></button>
-      <button type="button" class="stat use" data-jump="cagesCard"><span>Cages in use</span><strong id="stayCount">0</strong></button>
+      <button type="button" class="stat in" data-jump="inCard"><span>入住</span><strong id="inCount">0</strong></button>
+      <button type="button" class="stat out" data-jump="outCard"><span>退房</span><strong id="outCount">0</strong></button>
+      <button type="button" class="stat use" data-jump="cagesCard"><span>使用中笼位</span><strong id="stayCount">0</strong></button>
     </div>
 
     <!-- 3. Arrivals and departures -->
     <div class="todayGrid">
-      <div class="card todayCard" id="inCard"><h3>Check-ins</h3><div id="inList"></div></div>
-      <div class="card todayCard out" id="outCard"><h3>Check-outs</h3><div id="outList"></div><p class="muted cardFoot" id="outFoot"></p></div>
+      <div class="card todayCard" id="inCard"><h3>入住</h3><div id="inList"></div></div>
+      <div class="card todayCard out" id="outCard"><h3>退房</h3><div id="outList"></div><p class="muted cardFoot" id="outFoot"></p></div>
     </div>
 
   </section>
@@ -300,24 +301,24 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
   <!-- CAGES: its own tab -->
   <section data-panel="cages">
     <div class="card cagesCard" id="cagesCard">
-      <div class="cardHead"><h2>Cages</h2><span class="muted" id="summary"></span></div>
+      <div class="cardHead"><h2>笼位</h2><span class="muted" id="summary"></span></div>
       <div class="seg" id="sections" role="tablist">
-        <button data-section="Ground" class="selected" title="Dogs · Ground floor"><span>🐶 Ground</span><small data-seg="Ground"></small></button>
-        <button data-section="Upper" title="Dogs · 1st floor"><span>🐶 1st floor</span><small data-seg="Upper"></small></button>
-        <button data-section="Cat" title="Cats"><span>🐱 Cats</span><small data-seg="Cat"></small></button>
+        <button data-section="Ground" class="selected" title="狗 · 底楼"><span>🐶 底楼</span><small data-seg="Ground"></small></button>
+        <button data-section="Upper" title="狗 · 一楼"><span>🐶 一楼</span><small data-seg="Upper"></small></button>
+        <button data-section="Cat" title="猫"><span>🐱 猫</span><small data-seg="Cat"></small></button>
       </div>
       <div class="chips" id="chips">
-        <button class="chip selected" data-filter="All cages">All</button>
-        <button class="chip" data-filter="Available">Available</button>
-        <button class="chip" data-filter="Booked">Booked</button>
-        <button class="chip" data-filter="Checked in">Checked in</button>
-        <button class="chip" data-filter="Checkouts">Checking out</button>
-        <button class="chip" data-filter="Disabled">Disabled</button>
+        <button class="chip selected" data-filter="All cages">全部</button>
+        <button class="chip" data-filter="Available">空闲</button>
+        <button class="chip" data-filter="Booked">已预订</button>
+        <button class="chip" data-filter="Checked in">已入住</button>
+        <button class="chip" data-filter="Checkouts">当天退房</button>
+        <button class="chip" data-filter="Disabled">已停用</button>
       </div>
       <!-- Kept for the booking form defaults (opening hours / selected day); not shown. -->
       <div hidden>
         <input id="day" type="date"><input id="from" type="time" value="09:30"><input id="until" type="date"><input id="to" type="time" value="17:00">
-        <select id="filter"><option>All cages</option><option>Available</option><option>Booked</option><option>Checked in</option><option>Checkouts</option><option>Disabled</option></select>
+        <select id="filter"><option value="All cages">全部</option><option value="Available">空闲</option><option value="Booked">已预订</option><option value="Checked in">已入住</option><option value="Checkouts">当天退房</option><option value="Disabled">已停用</option></select>
       </div>
     <div id="grid" class="grid"></div>
   </section>
@@ -325,10 +326,10 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
   <!-- BOOKINGS -->
   <section data-panel="bookings" hidden>
     <div class="toolbar">
-      <label style="flex:2 1 260px">Search<input id="bookingSearch" type="search" placeholder="Pet, owner, phone or cage"></label>
-      <label>Section<select id="bookingSection"><option value="">All</option><option value="Ground">Dogs · Ground floor</option><option value="Upper">Dogs · 1st floor</option><option value="Cat">Cats</option></select></label>
-      <label>Status<select id="bookingStatus"><option value="">All</option><option>Booked</option><option>Checked in</option><option>Checked out</option><option>Cancelled</option></select></label>
-      <button class="primary" id="new2">New booking</button>
+      <label style="flex:2 1 260px">搜索<input id="bookingSearch" type="search" placeholder="宠物、主人、电话或笼位"></label>
+      <label>区域<select id="bookingSection"><option value="">全部</option><option value="Ground">狗 · 底楼</option><option value="Upper">狗 · 一楼</option><option value="Cat">猫</option></select></label>
+      <label>状态<select id="bookingStatus"><option value="">全部</option><option value="Booked">已预订</option><option value="Checked in">已入住</option><option value="Checked out">已退房</option><option value="Cancelled">已取消</option></select></label>
+      <button class="primary" id="new2">新预订</button>
     </div>
     <div id="records" class="list"></div>
   </section>
@@ -336,8 +337,8 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
   <!-- CUSTOMERS -->
   <section data-panel="customers" hidden>
     <div class="toolbar">
-      <label style="flex:2 1 260px">Search customers<input id="customerSearch" type="search" placeholder="Name, phone number or pet name"></label>
-      <button class="primary" id="newCustomer">Add customer</button>
+      <label style="flex:2 1 260px">搜索顾客<input id="customerSearch" type="search" placeholder="姓名、电话或宠物名"></label>
+      <button class="primary" id="newCustomer">新增顾客</button>
     </div>
     <p class="muted" id="customerCount"></p>
     <div id="customerList" class="list"></div>
@@ -346,10 +347,10 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
   <!-- REPORTS -->
   <section data-panel="reports" hidden>
     <div class="toolbar">
-      <div class="tabs" id="reportModes" style="border:0;padding:0;margin:0"><button data-mode="week" class="selected">Weekly</button><button data-mode="month">Monthly</button></div>
-      <button id="reportPrev" aria-label="Previous period">‹</button>
-      <label>Any day in the period<input id="reportDay" type="date"></label>
-      <button id="reportNext" aria-label="Next period">›</button>
+      <div class="tabs" id="reportModes" style="border:0;padding:0;margin:0"><button data-mode="week" class="selected">每周</button><button data-mode="month">每月</button></div>
+      <button id="reportPrev" aria-label="上一期">‹</button>
+      <label>选择期间内任一天<input id="reportDay" type="date"></label>
+      <button id="reportNext" aria-label="下一期">›</button>
     </div>
     <div id="reportBody"></div>
   </section>
@@ -358,30 +359,30 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
   <section data-panel="manage" hidden>
     <div class="manageGrid">
       <form class="card" id="pricesForm">
-        <h2>Prices</h2>
+        <h2>价格</h2>
         <div class="priceGrid">
-          <label>Small dog (RM / night)<input type="number" min="0" step="0.01" data-rate="Small" required></label>
-          <label>Medium dog (RM / night)<input type="number" min="0" step="0.01" data-rate="Medium" required></label>
-          <label>Large dog (RM / night)<input type="number" min="0" step="0.01" data-rate="Large" required></label>
-          <label>Cat (RM / night)<input type="number" min="0" step="0.01" data-rate="Cat" required></label>
-          <label class="full">Each extra cat in the same cage (RM / night)<input type="number" min="0" step="0.01" data-setting="Extra cat RM per night" required></label>
-          <h3 class="full" style="margin:8px 0 0">Deposit</h3>
-          <label>When the total is up to (RM)<input type="number" min="0" step="0.01" data-setting="Low deposit up to RM" required></label>
-          <label>Deposit (RM)<input type="number" min="0" step="0.01" data-setting="Low deposit RM" required></label>
-          <label>When the total is up to (RM)<input type="number" min="0" step="0.01" data-setting="Higher deposit threshold RM" required></label>
-          <label>Deposit (RM)<input type="number" min="0" step="0.01" data-setting="Standard deposit RM" required></label>
-          <p class="muted" style="margin:0;align-self:center">Above that</p>
-          <label>Deposit (RM)<input type="number" min="0" step="0.01" data-setting="Higher deposit RM" required></label>
+          <label>小型犬（RM / 晚）<input type="number" min="0" step="0.01" data-rate="Small" required></label>
+          <label>中型犬（RM / 晚）<input type="number" min="0" step="0.01" data-rate="Medium" required></label>
+          <label>大型犬（RM / 晚）<input type="number" min="0" step="0.01" data-rate="Large" required></label>
+          <label>猫（RM / 晚）<input type="number" min="0" step="0.01" data-rate="Cat" required></label>
+          <label class="full">同笼每多一只猫（RM / 晚）<input type="number" min="0" step="0.01" data-setting="Extra cat RM per night" required></label>
+          <h3 class="full" style="margin:8px 0 0">订金</h3>
+          <label>总额不超过（RM）<input type="number" min="0" step="0.01" data-setting="Low deposit up to RM" required></label>
+          <label>订金（RM）<input type="number" min="0" step="0.01" data-setting="Low deposit RM" required></label>
+          <label>总额不超过（RM）<input type="number" min="0" step="0.01" data-setting="Higher deposit threshold RM" required></label>
+          <label>订金（RM）<input type="number" min="0" step="0.01" data-setting="Standard deposit RM" required></label>
+          <p class="muted" style="margin:0;align-self:center">超过以上</p>
+          <label>订金（RM）<input type="number" min="0" step="0.01" data-setting="Higher deposit RM" required></label>
           <p class="muted full" style="margin:0" id="depositRule"></p>
-          <label>Opening time<input type="time" data-setting="Opening time" required></label>
-          <label>Closing time<input type="time" data-setting="Closing time" required></label>
+          <label>营业开始时间<input type="time" data-setting="Opening time" required></label>
+          <label>营业结束时间<input type="time" data-setting="Closing time" required></label>
         </div>
-        <p class="muted">New prices apply to new bookings. Existing bookings keep their price unless the pet type is changed.</p>
+        <p class="muted">新价格只适用于新预订。已有预订保持原价，除非更改宠物类型。</p>
         <p class="error" id="pricesError"></p>
-        <div class="actions"><button class="primary" id="savePrices">Save prices</button><button type="button" id="resetPrices">Undo changes</button></div>
+        <div class="actions"><button class="primary" id="savePrices">保存价格</button><button type="button" id="resetPrices">撤销更改</button></div>
       </form>
       <div class="card">
-        <h2>Cages</h2>
+        <h2>笼位</h2>
         <div id="cageAdmin"></div>
       </div>
     </div>
@@ -392,65 +393,65 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
 
 <!-- Booking editor -->
 <dialog id="editor">
-  <button class="close" id="close">Close</button>
-  <h2 id="editorTitle">New booking</h2>
+  <button class="close" id="close">关闭</button>
+  <h2 id="editorTitle">新预订</h2>
   <form id="bookingForm" autocomplete="off">
     <div class="formgrid">
       <div class="full">
-        <label>Find existing customer<input id="custSearch" type="search" placeholder="Type a name, phone number or pet name"></label>
+        <label>查找已有顾客<input id="custSearch" type="search" placeholder="输入姓名、电话或宠物名"></label>
         <div id="custResults" class="found"></div>
         <div id="custLinked"></div>
       </div>
       <input type="hidden" name="Customer ID">
-      <label>Pet name<input name="Pet" required maxlength="150" list="petList"></label>
+      <label>宠物名字<input name="Pet" required maxlength="150" list="petList"></label>
       <datalist id="petList"></datalist>
-      <label>Pet type<select name="Size"><option value="Small">Small dog</option><option value="Medium">Medium dog</option><option value="Large">Large dog</option><option value="Cat">Cat</option></select></label>
-      <label id="petsWrap">Number of cats in this cage<input name="Pets count" type="number" min="1" max="10" step="1" value="1"></label>
-      <label>Owner name<input name="Owner" required maxlength="150"></label>
-      <label>Phone (numbers only, 10–11 digits)<input name="Phone" type="tel" inputmode="numeric" pattern="[0-9]{10,11}" minlength="10" maxlength="11" required title="10 or 11 digits, numbers only" placeholder="e.g. 0123456789"><span id="phoneHint" class="muted"></span></label>
-      <label>Email (optional)<input name="Email" type="email"></label>
-      <label>Cage<select name="Cage"></select></label>
+      <label>宠物类型<select name="Size"><option value="Small">小型犬</option><option value="Medium">中型犬</option><option value="Large">大型犬</option><option value="Cat">猫</option></select></label>
+      <label id="petsWrap">此笼猫只数量<input name="Pets count" type="number" min="1" max="10" step="1" value="1"></label>
+      <label>主人姓名<input name="Owner" required maxlength="150"></label>
+      <label>电话（只限数字，10–11 位）<input name="Phone" type="tel" inputmode="numeric" pattern="[0-9]{10,11}" minlength="10" maxlength="11" required title="10 或 11 位数字" placeholder="例：0123456789"><span id="phoneHint" class="muted"></span></label>
+      <label>电邮（可选）<input name="Email" type="email"></label>
+      <label>笼位<select name="Cage"></select></label>
       <div class="full stayPick">
-        <strong style="font-size:14px">Stay dates — tap check-in day, then checkout day</strong>
+        <strong style="font-size:14px">住宿日期 — 先点入住日，再点退房日</strong>
         <div id="stayCal"></div>
         <div class="staySummary" id="staySummary"></div>
         <div class="formgrid">
-          <label>Check-in time<input id="inTime" type="time" required></label>
-          <label>Checkout time<input id="outTime" type="time" required></label>
+          <label>入住时间<input id="inTime" type="time" required></label>
+          <label>退房时间<input id="outTime" type="time" required></label>
         </div>
         <input type="hidden" name="Check in"><input type="hidden" name="Check out">
       </div>
-      <label>Status<select name="Status"><option>Booked</option><option>Checked in</option><option>Checked out</option><option>Cancelled</option></select></label>
-      <p>Customer hours<br><strong id="hours">9:30 am–5:00 pm</strong></p>
-      <label class="full">Care notes<textarea name="Care notes"></textarea></label>
+      <label>状态<select name="Status"><option value="Booked">已预订</option><option value="Checked in">已入住</option><option value="Checked out">已退房</option><option value="Cancelled">已取消</option></select></label>
+      <p>营业时间<br><strong id="hours">9:30 am–5:00 pm</strong></p>
+      <label class="full">照顾备注<textarea name="Care notes"></textarea></label>
       <fieldset class="full">
-        <legend>Extra charges</legend>
+        <legend>额外收费</legend>
         <div class="formgrid">
-          <label>Additional care (RM per night) · RM0–30<input name="Additional care RM per night" type="number" min="0" max="30" step="0.01" value="0" required></label>
-          <label>Basic grooming (RM) · RM0–30<input name="Grooming RM" type="number" min="0" max="30" step="0.01" value="0" required></label>
-          <label>Others (RM) · RM0–30<input name="Others RM" type="number" min="0" max="30" step="0.01" value="0" required></label>
-          <label class="full">Remarks for extra charges<textarea name="Extra remarks" placeholder="e.g. medication twice a day, nail trim"></textarea></label>
+          <label>额外照顾（每晚 RM）· RM0–30<input name="Additional care RM per night" type="number" min="0" max="30" step="0.01" value="0" required></label>
+          <label>基本美容（RM）· RM0–30<input name="Grooming RM" type="number" min="0" max="30" step="0.01" value="0" required></label>
+          <label>其他（RM）· RM0–30<input name="Others RM" type="number" min="0" max="30" step="0.01" value="0" required></label>
+          <label class="full">额外收费备注<textarea name="Extra remarks" placeholder="例：一天喂药两次、剪指甲"></textarea></label>
         </div>
       </fieldset>
-      <label class="full">Payment breakdown<textarea id="breakdown" readonly></textarea></label>
+      <label class="full">付款明细（英文，发给顾客）<textarea id="breakdown" readonly></textarea></label>
       <div class="full" id="paymentsBox">
-        <h3>Payments received <span class="muted">(optional)</span></h3>
+        <h3>已收款项 <span class="muted">（可选）</span></h3>
         <div id="paymentList"></div>
-        <button type="button" id="payment" class="small">Add payment</button>
+        <button type="button" id="payment" class="small">添加付款</button>
       </div>
     </div>
     <p id="formError" class="error" role="alert"></p>
     <div class="actions">
-      <button class="primary" type="submit" id="save">Save booking</button>
-      <button type="button" id="copy">Copy payment breakdown</button>
-      <a class="button wa" id="whatsapp" target="_blank" rel="noopener" href="#">Send on WhatsApp</a>
+      <button class="primary" type="submit" id="save">保存预订</button>
+      <button type="button" id="copy">复制付款明细</button>
+      <a class="button wa" id="whatsapp" target="_blank" rel="noopener" href="#">用 WhatsApp 发送</a>
     </div>
   </form>
 </dialog>
 
 <!-- Booking summary (read-only; Edit opens the editor) -->
 <dialog id="viewer">
-  <button class="close" data-close="viewer">Close</button>
+  <button class="close" data-close="viewer">关闭</button>
   <div id="viewBody"></div>
   <p id="viewError" class="error" role="alert"></p>
   <div class="actions" id="viewActions"></div>
@@ -458,57 +459,57 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
 
 <!-- Payment -->
 <dialog id="payDialog" class="narrow">
-  <h2 id="payTitle">Record payment received</h2>
+  <h2 id="payTitle">记录已收款项</h2>
   <form id="payForm">
     <div class="formgrid">
-      <label class="full">Amount received (RM)<input name="amount" type="number" min="0.01" step="0.01" required></label>
-      <label class="full">Method<select name="method"><option>Bank transfer</option><option>Cash</option><option>Card</option><option>Other</option></select></label>
-      <label class="full">Note<input name="note"></label>
+      <label class="full">收到金额（RM）<input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <label class="full">付款方式<select name="method"><option value="Bank transfer">银行转账</option><option value="Cash">现金</option><option value="Card">刷卡</option><option value="Other">其他</option></select></label>
+      <label class="full">备注<input name="note"></label>
     </div>
     <p id="payError" class="error"></p>
-    <div class="actions"><button class="primary">Save payment</button><button type="button" class="danger" id="payDelete">Delete payment</button><button type="button" data-close="payDialog">Close</button></div>
+    <div class="actions"><button class="primary">保存付款</button><button type="button" class="danger" id="payDelete">删除付款</button><button type="button" data-close="payDialog">关闭</button></div>
   </form>
 </dialog>
 
 <!-- Customer -->
 <dialog id="customerDialog">
-  <button class="close" data-close="customerDialog">Close</button>
-  <h2 id="customerTitle">Customer</h2>
+  <button class="close" data-close="customerDialog">关闭</button>
+  <h2 id="customerTitle">顾客</h2>
   <div id="customerSummary"></div>
   <form id="customerForm">
     <div class="formgrid">
-      <label>Name<input name="Name" required maxlength="150"></label>
-      <label>Phone (numbers only, 10–11 digits)<input name="Phone" type="tel" inputmode="numeric" pattern="[0-9]{10,11}" minlength="10" maxlength="11" required title="10 or 11 digits, numbers only" placeholder="e.g. 0123456789"></label>
-      <label>Email<input name="Email" type="email"></label>
-      <label>Pets<input name="Pets" placeholder="e.g. Max, Luna"></label>
-      <label class="full">Notes<textarea name="Notes"></textarea></label>
+      <label>姓名<input name="Name" required maxlength="150"></label>
+      <label>电话（只限数字，10–11 位）<input name="Phone" type="tel" inputmode="numeric" pattern="[0-9]{10,11}" minlength="10" maxlength="11" required title="10 或 11 位数字" placeholder="例：0123456789"></label>
+      <label>电邮<input name="Email" type="email"></label>
+      <label>宠物<input name="Pets" placeholder="例：Max, Luna"></label>
+      <label class="full">备注<textarea name="Notes"></textarea></label>
     </div>
     <p id="customerError" class="error"></p>
-    <div class="actions"><button class="primary">Save customer</button><button type="button" id="customerCancel">Cancel</button></div>
+    <div class="actions"><button class="primary">保存顾客</button><button type="button" id="customerCancel">取消</button></div>
   </form>
-  <h3 style="margin-top:22px">Stays</h3>
+  <h3 style="margin-top:22px">住宿记录</h3>
   <div id="customerBookings" class="list"></div>
 </dialog>
 
 <!-- Cage -->
 <dialog id="cageDialog" class="narrow">
-  <h2 id="cageTitle">Cage</h2>
+  <h2 id="cageTitle">笼位</h2>
   <form id="cageForm">
     <div class="formgrid">
-      <label class="full">Cage ID<input name="Cage" required maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]{0,19}"></label>
-      <label class="full">Section<select name="Floor"><option value="Ground">Dogs · Ground floor</option><option value="Upper">Dogs · 1st floor</option><option value="Cat">Cats</option></select></label>
-      <div class="full"><strong style="font-size:14px">Fits</strong>
+      <label class="full">笼位编号<input name="Cage" required maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]{0,19}"></label>
+      <label class="full">区域<select name="Floor"><option value="Ground">狗 · 底楼</option><option value="Upper">狗 · 一楼</option><option value="Cat">猫</option></select></label>
+      <div class="full"><strong style="font-size:14px">适合</strong>
         <div class="sizes">
-          <label><input type="checkbox" name="Sizes" value="Small">Small dog</label>
-          <label><input type="checkbox" name="Sizes" value="Medium">Medium dog</label>
-          <label><input type="checkbox" name="Sizes" value="Large">Large dog</label>
-          <label><input type="checkbox" name="Sizes" value="Cat">Cat</label>
+          <label><input type="checkbox" name="Sizes" value="Small">小型犬</label>
+          <label><input type="checkbox" name="Sizes" value="Medium">中型犬</label>
+          <label><input type="checkbox" name="Sizes" value="Large">大型犬</label>
+          <label><input type="checkbox" name="Sizes" value="Cat">猫</label>
         </div>
       </div>
     </div>
     <p class="muted" id="cageNote"></p>
     <p id="cageError" class="error"></p>
-    <div class="actions"><button class="primary">Save cage</button><button type="button" class="danger" id="cageDelete">Delete cage</button><button type="button" data-close="cageDialog">Close</button></div>
+    <div class="actions"><button class="primary">保存笼位</button><button type="button" class="danger" id="cageDelete">删除笼位</button><button type="button" data-close="cageDialog">关闭</button></div>
   </form>
 </dialog>
 
@@ -516,7 +517,7 @@ body.busy::before{opacity:1;animation:busyBar 1.1s ease-in-out infinite}
 <!-- In-app confirmation (browser pop-ups can be blocked on some phones and in-app browsers) -->
 <dialog id="confirmDialog" class="narrow confirmBox">
   <p id="confirmText"></p>
-  <div class="actions"><button type="button" class="primary" id="confirmOk">OK</button><button type="button" id="confirmCancel">Cancel</button></div>
+  <div class="actions"><button type="button" class="primary" id="confirmOk">确定</button><button type="button" id="confirmCancel">取消</button></div>
 </dialog>
 
 <script>
@@ -617,9 +618,12 @@ var INITIAL_DATA = null;
 <script>
 const $ = id => document.getElementById(id);
 const form = $('bookingForm');
-const SECTION_LABEL = { Ground: 'Dogs · Ground floor', Upper: 'Dogs · 1st floor', Cat: 'Cats' };
+const SECTION_LABEL = { Ground: '狗 · 底楼', Upper: '狗 · 一楼', Cat: '猫' };
 const SECTION_SIZE = { Ground: 'Small', Upper: 'Medium', Cat: 'Cat' };
-const SIZE_LABEL = { Small: 'Small dog', Medium: 'Medium dog', Large: 'Large dog', Cat: 'Cat' };
+const SIZE_LABEL = { Small: '小型犬', Medium: '中型犬', Large: '大型犬', Cat: '猫' };
+// Data stays in English (it is stored in the sheet); only the screen shows Chinese.
+const STATUS_LABEL = { Booked: '已预订', 'Checked in': '已入住', 'Checked out': '已退房', Cancelled: '已取消', Available: '空闲', Disabled: '已停用' };
+const METHOD_LABEL = { 'Bank transfer': '银行转账', Cash: '现金', Card: '刷卡', Other: '其他' };
 let data = { bookings: [], cages: [], rates: [], payments: [], blocks: [], settings: [], customers: [] };
 let view = 'today', section = 'Ground', loaded = false, reportMode = 'week', pricesDirty = false;
 let editing = null, draftId = '', paymentEdit = null, paymentId = '', blockId = '', customerEdit = null, customerDraftId = '', cageEdit = null;
@@ -635,12 +639,14 @@ const blockActive = b => b.Active !== false && String(b.Active).toUpperCase() !=
 const cageSizes = c => String(c.Sizes || '').split(',').map(s => s.trim()).filter(Boolean);
 const settings = () => settingsMap_(data.settings);
 const hhmm = v => { const m = String(v || '').match(/(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, '0') + ':' + m[2] : ''; };
-const pretty = s => s ? new Date(stamp(s)).toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
-const clock = s => new Date(stamp(s)).toLocaleTimeString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit' });
-const prettyDay = (d, opts) => new Date(d + 'T00:00Z').toLocaleDateString('en-MY', { timeZone: 'UTC', ...(opts || { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }) });
-const petText = b => esc(b.Pet) + (b.Size === 'Cat' && Number(b['Pets count']) > 1 ? ' (' + Number(b['Pets count']) + ' cats)' : ' · ' + esc(SIZE_LABEL[b.Size] || b.Size));
+const pretty = s => s ? new Date(stamp(s)).toLocaleString('zh-CN', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+const clock = s => new Date(stamp(s)).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hour12: false });
+const prettyDay = (d, opts) => new Date(d + 'T00:00Z').toLocaleDateString('zh-CN', { timeZone: 'UTC', ...(opts || { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }) });
+// English dates, for the customer payment breakdown only.
+const enDay = d => new Date(d + 'T00:00Z').toLocaleDateString('en-MY', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const petText = b => esc(b.Pet) + (b.Size === 'Cat' && Number(b['Pets count']) > 1 ? '（' + Number(b['Pets count']) + ' 只猫）' : ' · ' + esc(SIZE_LABEL[b.Size] || b.Size));
 const pillClass = s => 'st-' + String(s).toLowerCase().replace(/[^a-z]/g, '');
-const statusPill = s => `<span class="pill ${pillClass(s)}">${esc(s)}</span>`;
+const statusPill = s => `<span class="pill ${pillClass(s)}">${esc(STATUS_LABEL[s] || s)}</span>`;
 const isDisabled = c => c.Disabled === true || String(c.Disabled).toUpperCase() === 'TRUE';
 const pct = r => Math.round(r * 100) + '%';
 
@@ -657,7 +663,7 @@ function askConfirm(message, okLabel, danger) {
   return new Promise(resolve => {
     const dlg = $('confirmDialog');
     $('confirmText').textContent = message;
-    $('confirmOk').textContent = okLabel || 'OK';
+    $('confirmOk').textContent = okLabel || '确定';
     $('confirmOk').className = danger ? 'danger' : 'primary';
     const done = answer => { dlg.close(); $('confirmOk').onclick = $('confirmCancel').onclick = dlg.oncancel = null; resolve(answer); };
     $('confirmOk').onclick = () => done(true);
@@ -686,10 +692,10 @@ function callRaw(name, arg) {
         body: JSON.stringify({ fn: name, token, arg }) })
         .then(r => r.json())
         .then(res => (res.ok ? resolve(res.result) : fail(Error(res.error))))
-        .catch(() => reject(Error('Cannot reach Google right now. Check the internet connection and try again.')));
+        .catch(() => reject(Error('暂时无法连接 Google，请检查网络后再试。')));
       return;
     }
-    if (!window.google?.script?.run) return reject(Error('This preview is not connected. Open the deployed Google Apps Script app to save bookings.'));
+    if (!window.google?.script?.run) return reject(Error('此预览未连接，无法保存。'));
     const payload = { token, arg };
     google.script.run.withSuccessHandler(resolve).withFailureHandler(fail)[name](payload);
   });
@@ -701,7 +707,7 @@ function applyData(d) {
   loaded = true;
   $('notice').textContent = '';
   render();
-  $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
+  $('updated').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
 }
 // fresh=true (the ↻ button) reads the Google Sheet itself; otherwise the fast copy is used.
 let saving = 0;
@@ -711,7 +717,7 @@ async function refresh(fresh) {
     // Don't overwrite the screen while an instant change is still being saved.
     if (!saving) applyData(d);
   } catch (e) {
-    $('notice').textContent = e.message + (loaded ? ' Showing the last data loaded.' : '');
+    $('notice').textContent = e.message + (loaded ? ' 目前显示上次载入的资料。' : '');
   }
 }
 function applyHours() {
@@ -719,7 +725,7 @@ function applyHours() {
   $('from').value = open; $('to').value = close;
 }
 function hoursText() {
-  const s = settings(), fmt = t => new Date('2000-01-01T' + t + ':00Z').toLocaleTimeString('en-MY', { timeZone: 'UTC', hour: 'numeric', minute: '2-digit' });
+  const s = settings(), fmt = t => new Date('2000-01-01T' + t + ':00Z').toLocaleTimeString('zh-CN', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false });
   return fmt(hhmm(s['Opening time']) || '09:30') + '–' + fmt(hhmm(s['Closing time']) || '17:00');
 }
 
@@ -727,7 +733,7 @@ function hoursText() {
  * mode 'single': pick one day (onPick). mode 'range': first tap = check-in, second tap = checkout (onRange).
  * dots(date) → {in, out} counts; booked(date) → true when that night is taken (range mode).
  */
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
 function makeCalendar(el, opts) {
   const st = { y: 0, m: 0, sel: '', start: '', end: '' };
   const fromStr = d => { st.y = +d.slice(0, 4); st.m = +d.slice(5, 7) - 1; };
@@ -753,18 +759,18 @@ function makeCalendar(el, opts) {
       }
       const dots = opts.dots ? opts.dots(d) : null;
       const dotHtml = `<span class="dots">${dots && dots.in ? '<i class="dot in"></i>' : ''}${dots && dots.out ? '<i class="dot out"></i>' : ''}</span>`;
-      const label = prettyDay(d) + (dots && dots.in ? `, ${dots.in} check-in${dots.in > 1 ? 's' : ''}` : '') + (dots && dots.out ? `, ${dots.out} check-out${dots.out > 1 ? 's' : ''}` : '');
+      const label = prettyDay(d) + (dots && dots.in ? `，${dots.in} 个入住` : '') + (dots && dots.out ? `，${dots.out} 个退房` : '');
       cells += `<button type="button" class="${cls.join(' ')}" data-d="${d}" aria-label="${esc(label)}">${+d.slice(8)}${dotHtml}</button>`;
     }
     const foot = opts.mode === 'single'
-      ? `<span class="legend"><span><i class="dot in"></i>Check-in</span><span><i class="dot out"></i>Check-out</span></span><button type="button" class="small" data-today>Today</button>`
-      : `<span class="legend"><span><i class="dot in"></i>Check-in</span><span><i class="dot out"></i>Check-out</span></span>${st.start ? '<button type="button" class="small" data-clear>Clear</button>' : ''}`;
+      ? `<span class="legend"><span><i class="dot in"></i>入住</span><span><i class="dot out"></i>退房</span></span><button type="button" class="small" data-today>今天</button>`
+      : `<span class="legend"><span><i class="dot in"></i>入住</span><span><i class="dot out"></i>退房</span></span>${st.start ? '<button type="button" class="small" data-clear>清除</button>' : ''}`;
     el.innerHTML = `<div class="cal">
-      <div class="calHead"><button type="button" class="calNav" data-nav="-1" aria-label="Previous month">‹</button>
-        <span class="sels"><select data-m aria-label="Month">${MONTHS.map((n, i) => `<option value="${i}"${i === st.m ? ' selected' : ''}>${n}</option>`).join('')}</select>
-        <select data-y aria-label="Year">${years.map(y => `<option${y === st.y ? ' selected' : ''}>${y}</option>`).join('')}</select></span>
-        <button type="button" class="calNav" data-nav="1" aria-label="Next month">›</button></div>
-      <div class="calGrid">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(w => `<span class="calWk">${w}</span>`).join('')}${cells}</div>
+      <div class="calHead"><button type="button" class="calNav" data-nav="-1" aria-label="上个月">‹</button>
+        <span class="sels"><select data-m aria-label="月份">${MONTHS.map((n, i) => `<option value="${i}"${i === st.m ? ' selected' : ''}>${n}</option>`).join('')}</select>
+        <select data-y aria-label="年份">${years.map(y => `<option${y === st.y ? ' selected' : ''}>${y}</option>`).join('')}</select></span>
+        <button type="button" class="calNav" data-nav="1" aria-label="下个月">›</button></div>
+      <div class="calGrid">${['一', '二', '三', '四', '五', '六', '日'].map(w => `<span class="calWk">${w}</span>`).join('')}${cells}</div>
       <div class="calFoot">${foot}</div></div>`;
   }
   el.addEventListener('click', e => {
@@ -818,9 +824,9 @@ function render() {
 function renderToday() {
   // The summary follows the page's date (the calendar on the heading and the cage calendar share it).
   const now = today(), t = $('day').value || now, tn = dayNum_(t), isToday = t === now, past = tn < dayNum_(now);
-  $('todayTitle').textContent = (isToday ? 'Today · ' : '') + prettyDay(t, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  $('todayTitle').textContent = (isToday ? '今天 · ' : '') + prettyDay(t, { weekday: 'short', day: 'numeric', month: 'short' });
   $('backToday').hidden = isToday;
-  const onDay = isToday ? 'today' : 'on this day';
+  const onDay = isToday ? '今天' : '这一天';
   const item = (b, late, action) => `<div class="item"><button class="link" data-booking="${esc(b.ID)}"><strong>${late ? '' : clock(late === false ? b['Check in'] : b['Check out']) + ' · '}${petText(b)}</strong><br><span class="muted">${esc(b.Cage)} · ${esc(b.Owner)} · ${esc(b.Phone)}</span></button><span>${late ? '<span class="pill late">' + late + '</span> ' : ''}${action}</span></div>`;
   // Check-ins on the day, plus (today only) bookings that should have arrived already but are still "Booked".
   const ins = data.bookings.filter(b => b.Status !== 'Cancelled' && b['Check in'].slice(0, 10) === t)
@@ -828,18 +834,18 @@ function renderToday() {
   const lateIns = isToday ? data.bookings.filter(b => b.Status === 'Booked' && dayNum_(b['Check in']) < tn && dayNum_(b['Check out']) >= tn) : [];
   $('inCount').textContent = ins.length;
   $('inList').innerHTML = [
-    ...lateIns.map(b => item(b, 'Not arrived · ' + prettyDay(b['Check in'].slice(0, 10), { day: 'numeric', month: 'short' }), `<button class="small" data-act="Checked in" data-id="${esc(b.ID)}">Check in</button>`)),
-    ...ins.map(b => item(b, false, b.Status === 'Booked' ? `<button class="small" data-act="Checked in" data-id="${esc(b.ID)}">Check in</button>` : statusPill(b.Status))),
-  ].join('') || `<p class="muted">No check-ins ${onDay}.</p>`;
+    ...lateIns.map(b => item(b, '未到 · ' + prettyDay(b['Check in'].slice(0, 10), { day: 'numeric', month: 'short' }), `<button class="small" data-act="Checked in" data-id="${esc(b.ID)}">办理入住</button>`)),
+    ...ins.map(b => item(b, false, b.Status === 'Booked' ? `<button class="small" data-act="Checked in" data-id="${esc(b.ID)}">办理入住</button>` : statusPill(b.Status))),
+  ].join('') || `<p class="muted">${onDay}没有入住。</p>`;
   // Check-outs on the day, plus (today only) pets still checked in after their checkout date.
   const outs = data.bookings.filter(b => b.Status !== 'Cancelled' && b['Check out'].slice(0, 10) === t)
     .sort((a, b) => a['Check out'].localeCompare(b['Check out']));
   const lateOuts = isToday ? data.bookings.filter(b => b.Status === 'Checked in' && dayNum_(b['Check out']) < tn) : [];
   $('outCount').textContent = outs.length;
   $('outList').innerHTML = [
-    ...lateOuts.map(b => item(b, 'Overdue · ' + prettyDay(b['Check out'].slice(0, 10), { day: 'numeric', month: 'short' }), `<button class="small" data-act="Checked out" data-id="${esc(b.ID)}">Check out</button>`)),
-    ...outs.map(b => item(b, null, b.Status === 'Checked in' ? `<button class="small" data-act="Checked out" data-id="${esc(b.ID)}">Check out</button>` : statusPill(b.Status))),
-  ].join('') || `<p class="muted">No check-outs ${onDay}.</p>`;
+    ...lateOuts.map(b => item(b, '逾期 · ' + prettyDay(b['Check out'].slice(0, 10), { day: 'numeric', month: 'short' }), `<button class="small" data-act="Checked out" data-id="${esc(b.ID)}">办理退房</button>`)),
+    ...outs.map(b => item(b, null, b.Status === 'Checked in' ? `<button class="small" data-act="Checked out" data-id="${esc(b.ID)}">办理退房</button>` : statusPill(b.Status))),
+  ].join('') || `<p class="muted">${onDay}没有退房。</p>`;
   // Cages in use: any cage with a pet in it during the day — including pets checking out that day
   // (until staff press Check out). Past days also count stays that have since been checked out.
   // Overdue pets (still checked in after their checkout date) are still in their cage today.
@@ -851,11 +857,11 @@ function renderToday() {
     const cages = data.cages.filter(c => c.Floor === s);
     const used = cages.filter(c => data.bookings.some(b => b.Cage === c.Cage && inUse(b))).length;
     total += used; all += cages.length;
-    document.querySelector(`[data-seg="${s}"]`).textContent = `${used} / ${cages.length} in use`;
+    document.querySelector(`[data-seg="${s}"]`).textContent = `使用中 ${used} / ${cages.length}`;
   }
   $('stayCount').textContent = `${total}/${all}`;
   const due = outs.reduce((n, b) => n + Math.max(0, Number(b['Balance RM']) || 0), 0);
-  $('outFoot').textContent = outs.length ? `Balance due on ${isToday ? "today's" : "this day's"} check-outs: ${money(due)}` : '';
+  $('outFoot').textContent = outs.length ? `${isToday ? '今天' : '这一天'}退房待收余额：${money(due)}` : '';
 }
 
 function bounds() {
@@ -865,7 +871,7 @@ function bounds() {
 function renderCages() {
   const [start, end] = bounds();
   const cages = data.cages.filter(c => c.Floor === section);
-  if (!(end > start)) { $('summary').textContent = 'Choose an end time after the start.'; $('grid').replaceChildren(); return; }
+  if (!(end > start)) { $('summary').textContent = '结束时间必须晚于开始时间。'; $('grid').replaceChildren(); return; }
   let available = 0, disabledCount = 0;
   const filter = $('filter').value;
   const cards = cages.map(c => {
@@ -880,17 +886,17 @@ function renderCages() {
     const next = data.bookings.filter(b => b.Cage === c.Cage && isActive(b) && stamp(b['Check in']) >= end).sort((a, b) => a['Check in'].localeCompare(b['Check in']))[0];
     // Each card has its own Disable / Enable button in the corner.
     const toggle = off
-      ? `<button type="button" class="cageToggle enable" data-toggle="${esc(c.Cage)}" data-disable="" aria-label="Enable cage ${esc(c.Cage)}">✅ Enable</button>`
-      : `<button type="button" class="cageToggle" data-toggle="${esc(c.Cage)}" data-disable="1" aria-label="Disable cage ${esc(c.Cage)}" title="Disable this cage">⛔</button>`;
-    const short = v => new Date(stamp(v)).toLocaleDateString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short' });
+      ? `<button type="button" class="cageToggle enable" data-toggle="${esc(c.Cage)}" data-disable="" aria-label="启用笼位 ${esc(c.Cage)}">✅ 启用</button>`
+      : `<button type="button" class="cageToggle" data-toggle="${esc(c.Cage)}" data-disable="1" aria-label="停用笼位 ${esc(c.Cage)}" title="停用此笼位">⛔</button>`;
+    const short = v => new Date(stamp(v)).toLocaleDateString('zh-CN', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short' });
     return `<div class="cage ${pillClass(status)}" role="button" tabindex="0" data-cage="${esc(c.Cage)}" data-booking="${esc(bookings[0]?.ID || '')}">
       <div class="cageTop"><h3>${esc(c.Cage)}</h3>${toggle}</div>${statusPill(status)}
       ${bookings.map(b => `<div><div class="who">${petText(b)}</div><div class="when">${short(b['Check in'])} → ${short(b['Check out'])}</div></div>`).join('')}
-      ${off ? '<p class="when">Not bookable until enabled.</p>' : ''}
-      ${status === 'Available' ? '<p class="when">Free all day</p>' : ''}${!off && next ? `<p class="when">Next: ${short(next['Check in'])}</p>` : ''}</div>`;
+      ${off ? '<p class="when">启用前不能预订。</p>' : ''}
+      ${status === 'Available' ? '<p class="when">全天空闲</p>' : ''}${!off && next ? `<p class="when">下一个：${short(next['Check in'])}</p>` : ''}</div>`;
   });
-  $('summary').textContent = `${available} of ${cages.length} free` + (disabledCount ? ` · ${disabledCount} disabled` : '');
-  $('grid').innerHTML = cards.join('') || '<p class="muted">No cages match.</p>';
+  $('summary').textContent = `空闲 ${available} / ${cages.length}` + (disabledCount ? ` · 停用 ${disabledCount}` : '');
+  $('grid').innerHTML = cards.join('') || '<p class="muted">没有符合的笼位。</p>';
 }
 
 function matches(q, ...fields) {
@@ -900,15 +906,15 @@ function matches(q, ...fields) {
   return fields.some(f => String(f || '').toLowerCase().includes(q)) || (digits.length >= 3 && fields.some(f => phoneKey_(f).includes(phoneKey_(digits))));
 }
 function bookingRow(b) {
-  const extras = Number(b['Extras RM']) > 0 ? ' · extras ' + money(b['Extras RM']) : '';
+  const extras = Number(b['Extras RM']) > 0 ? ' · 额外 ' + money(b['Extras RM']) : '';
   return `<button class="record" data-booking="${esc(b.ID)}"><strong>${esc(b.Cage)} · ${petText(b)}</strong> — ${esc(b.Owner)} · ${esc(b.Phone)}<br>
-    ${pretty(b['Check in'])} – ${pretty(b['Check out'])}<br>${statusPill(b.Status)} &nbsp;Total ${money(b['Total RM'])}${extras} · Balance ${money(b['Balance RM'])}</button>`;
+    ${pretty(b['Check in'])} – ${pretty(b['Check out'])}<br>${statusPill(b.Status)} &nbsp;总额 ${money(b['Total RM'])}${extras} · 余额 ${money(b['Balance RM'])}</button>`;
 }
 function renderBookings() {
   const q = $('bookingSearch').value, sec = $('bookingSection').value, st = $('bookingStatus').value;
   const list = data.bookings.filter(b => (!sec || sectionOf_(b, data.cages) === sec) && (!st || b.Status === st) && matches(q, b.Pet, b.Owner, b.Phone, b.Cage))
     .sort((a, b) => b['Check in'].localeCompare(a['Check in']));
-  $('records').innerHTML = list.slice(0, 300).map(bookingRow).join('') || '<p class="muted">No bookings found.</p>';
+  $('records').innerHTML = list.slice(0, 300).map(bookingRow).join('') || '<p class="muted">找不到预订。</p>';
 }
 
 function customerBookings(c) {
@@ -918,12 +924,12 @@ function customerBookings(c) {
 function renderCustomers() {
   const q = $('customerSearch').value;
   const list = data.customers.filter(c => matches(q, c.Name, c.Phone, c.Pets, c.Email)).sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
-  $('customerCount').textContent = q.trim() ? `${list.length} of ${data.customers.length} customers match` : `${data.customers.length} customers`;
+  $('customerCount').textContent = q.trim() ? `${data.customers.length} 位顾客中有 ${list.length} 位符合` : `共 ${data.customers.length} 位顾客`;
   $('customerList').innerHTML = list.slice(0, 200).map(c => {
     const stays = customerBookings(c), last = stays.find(b => b.Status !== 'Cancelled');
     return `<button class="record" data-customer="${esc(c.ID)}"><strong>${esc(c.Name)}</strong> · ${esc(c.Phone)}${c.Email ? ' · ' + esc(c.Email) : ''}<br>
-      Pets: ${esc(c.Pets || '—')}<br><span class="muted">${stays.length} booking${stays.length === 1 ? '' : 's'}${last ? ' · last stay ' + pretty(last['Check in']) : ''}</span></button>`;
-  }).join('') || (q.trim() ? '<p>No customer found. They are new — create a booking and they will be saved automatically.</p>' : '<p class="muted">No customers yet.</p>');
+      宠物：${esc(c.Pets || '—')}<br><span class="muted">${stays.length} 个预订${last ? ' · 上次住宿 ' + pretty(last['Check in']) : ''}</span></button>`;
+  }).join('') || (q.trim() ? '<p>找不到顾客。这是新顾客 — 新增预订时会自动保存。</p>' : '<p class="muted">还没有顾客。</p>');
 }
 
 function period() {
@@ -939,29 +945,29 @@ function renderReport() {
   if (!$('reportDay').value) $('reportDay').value = today();
   const [from, to] = period(), r = report_(data, from, to);
   const short = d => prettyDay(d, { day: 'numeric', month: 'short', year: 'numeric' });
-  const occ = s => `<div class="stayRow" style="display:block"><div style="display:flex;justify-content:space-between"><span>${SECTION_LABEL[s] || 'All cages'}</span><strong>${pct(r.occupancy[s].rate)}</strong></div>
-      <div class="bar"><span style="width:${Math.min(100, r.occupancy[s].rate * 100)}%"></span></div><span class="muted">${r.occupancy[s].used} of ${r.occupancy[s].capacity} cage-nights</span></div>`;
+  const occ = s => `<div class="stayRow" style="display:block"><div style="display:flex;justify-content:space-between"><span>${SECTION_LABEL[s] || '全部笼位'}</span><strong>${pct(r.occupancy[s].rate)}</strong></div>
+      <div class="bar"><span style="width:${Math.min(100, r.occupancy[s].rate * 100)}%"></span></div><span class="muted">${r.occupancy[s].capacity} 笼晚中用了 ${r.occupancy[s].used}</span></div>`;
   $('reportBody').innerHTML = `
-    <h2>${reportMode === 'week' ? 'Week' : 'Month'} · ${short(from)} – ${short(to)}</h2>
+    <h2>${reportMode === 'week' ? '本周' : '本月'} · ${short(from)} – ${short(to)}</h2>
     <div class="tiles">
-      <div class="card tile"><span class="muted">Income (value of stays)</span><div class="big">${money(r.income.total)}</div><span class="muted">Boarding ${money(r.income.boarding)} · Extras ${money(r.income.extras)}</span></div>
-      <div class="card tile"><span class="muted">Dogs</span><div class="big">${money(r.income.bySection.Ground + r.income.bySection.Upper)}</div><span class="muted">Ground ${money(r.income.bySection.Ground)} · 1st floor ${money(r.income.bySection.Upper)}</span></div>
-      <div class="card tile"><span class="muted">Cats</span><div class="big">${money(r.income.bySection.Cat)}</div></div>
-      <div class="card tile"><span class="muted">Occupancy (all cages)</span><div class="big">${pct(r.occupancy.all.rate)}</div><span class="muted">${r.bookings} booking${r.bookings === 1 ? '' : 's'} starting in this period</span></div>
+      <div class="card tile"><span class="muted">收入（住宿价值）</span><div class="big">${money(r.income.total)}</div><span class="muted">住宿 ${money(r.income.boarding)} · 额外 ${money(r.income.extras)}</span></div>
+      <div class="card tile"><span class="muted">狗</span><div class="big">${money(r.income.bySection.Ground + r.income.bySection.Upper)}</div><span class="muted">底楼 ${money(r.income.bySection.Ground)} · 一楼 ${money(r.income.bySection.Upper)}</span></div>
+      <div class="card tile"><span class="muted">猫</span><div class="big">${money(r.income.bySection.Cat)}</div></div>
+      <div class="card tile"><span class="muted">入住率（全部笼位）</span><div class="big">${pct(r.occupancy.all.rate)}</div><span class="muted">此期间开始的预订：${r.bookings} 个</span></div>
     </div>
     <div class="twoCol">
-      <div class="card"><h3>Occupancy rate</h3>${occ('Ground')}${occ('Upper')}${occ('Cat')}${occ('all')}</div>
-      <div class="card cancelBox"><h3>Cancelled bookings (not counted as income)</h3>
-        <div class="stayRow"><span>Cancelled bookings</span><strong>${r.cancelled.count}</strong></div>
-        <div class="stayRow"><span>Value of cancelled stays</span><strong>${money(r.cancelled.value)}</strong></div>
-        <div class="stayRow"><span>Deposits / payments received on them</span><strong>${money(r.cancelled.received)}</strong></div>
-        <p class="muted">Kept separate so your income figure stays accurate. Decide case by case whether to refund or keep these.</p></div>
+      <div class="card"><h3>入住率</h3>${occ('Ground')}${occ('Upper')}${occ('Cat')}${occ('all')}</div>
+      <div class="card cancelBox"><h3>已取消的预订（不计入收入）</h3>
+        <div class="stayRow"><span>已取消预订</span><strong>${r.cancelled.count}</strong></div>
+        <div class="stayRow"><span>已取消住宿的价值</span><strong>${money(r.cancelled.value)}</strong></div>
+        <div class="stayRow"><span>已收的订金 / 款项</span><strong>${money(r.cancelled.received)}</strong></div>
+        <p class="muted">分开记录，让收入数字保持准确。退还或保留请逐个决定。</p></div>
     </div>
-    <p class="muted">Income counts every booking that is not cancelled (paid or not), spread over the nights that fall in this period. Payments recorded do not change these figures.</p>
-    <div class="tableWrap"><table><thead><tr><th>Date</th><th>Check-ins</th><th>Check-outs</th><th>Dogs ground</th><th>Dogs 1st</th><th>Cats</th><th>Income</th></tr></thead><tbody>
+    <p class="muted">收入计算所有未取消的预订（不论是否已付款），按落在此期间的晚数分摊。记录的付款不会改变这些数字。</p>
+    <div class="tableWrap"><table><thead><tr><th>日期</th><th>入住</th><th>退房</th><th>狗 底楼</th><th>狗 一楼</th><th>猫</th><th>收入</th></tr></thead><tbody>
       ${r.days.map(d => `<tr><td>${prettyDay(d.date, { weekday: 'short', day: 'numeric', month: 'short' })}</td><td>${d.checkIns}</td><td>${d.checkOuts}</td>
         <td>${d.occupied.Ground}/${r.cageCount.Ground}</td><td>${d.occupied.Upper}/${r.cageCount.Upper}</td><td>${d.occupied.Cat}/${r.cageCount.Cat}</td><td>${money(d.income)}</td></tr>`).join('')}
-      <tr><th>Total</th><th>${r.days.reduce((n, d) => n + d.checkIns, 0)}</th><th>${r.days.reduce((n, d) => n + d.checkOuts, 0)}</th><th>${pct(r.occupancy.Ground.rate)}</th><th>${pct(r.occupancy.Upper.rate)}</th><th>${pct(r.occupancy.Cat.rate)}</th><th>${money(r.income.total)}</th></tr>
+      <tr><th>合计</th><th>${r.days.reduce((n, d) => n + d.checkIns, 0)}</th><th>${r.days.reduce((n, d) => n + d.checkOuts, 0)}</th><th>${pct(r.occupancy.Ground.rate)}</th><th>${pct(r.occupancy.Upper.rate)}</th><th>${pct(r.occupancy.Cat.rate)}</th><th>${money(r.income.total)}</th></tr>
     </tbody></table></div>`;
 }
 
@@ -979,7 +985,7 @@ function fillPrices() {
 // Plain-language summary of the deposit rule, updated as staff type.
 function depositRule() {
   const v = k => $('pricesForm').querySelector(`[data-setting="${k}"]`).value;
-  $('depositRule').textContent = `Rule: total RM${v('Low deposit up to RM')} or less → RM${v('Low deposit RM')} deposit · up to RM${v('Higher deposit threshold RM')} → RM${v('Standard deposit RM')} · above RM${v('Higher deposit threshold RM')} → RM${v('Higher deposit RM')}. The deposit is never more than the total.`;
+  $('depositRule').textContent = `规则：总额 RM${v('Low deposit up to RM')} 或以下 → 订金 RM${v('Low deposit RM')} · RM${v('Higher deposit threshold RM')} 或以下 → RM${v('Standard deposit RM')} · 超过 RM${v('Higher deposit threshold RM')} → RM${v('Higher deposit RM')}。订金不会超过总额。`;
 }
 function renderManage() {
   if (!pricesDirty) fillPrices();
@@ -987,8 +993,8 @@ function renderManage() {
     const cages = data.cages.filter(c => c.Floor === s);
     return `<h3 style="margin-top:14px">${SECTION_LABEL[s]} <span class="muted">(${cages.length})</span></h3>
       ${cages.map(c => `<div class="cageRow"><span><strong>${esc(c.Cage)}</strong> <span class="muted">${cageSizes(c).map(z => SIZE_LABEL[z] || z).join(', ')}</span>${isDisabled(c) ? ' ' + statusPill('Disabled') : ''}</span>
-        <button class="small" data-edit-cage="${esc(c.Cage)}">Edit</button></div>`).join('')}
-      <button class="small" data-add-cage="${s}" style="margin-top:6px">+ Add cage</button>`;
+        <button class="small" data-edit-cage="${esc(c.Cage)}">编辑</button></div>`).join('')}
+      <button class="small" data-add-cage="${s}" style="margin-top:6px">+ 新增笼位</button>`;
   }).join('');
 }
 
@@ -1007,7 +1013,7 @@ function sizeForCage(name) {
   return sizes.includes(SECTION_SIZE[section]) ? SECTION_SIZE[section] : sizes[0] || SECTION_SIZE[section];
 }
 function openBooking(id, cage, customer) {
-  if (!loaded) { $('notice').textContent = 'Connect to the Google Sheet before creating a booking.'; return; }
+  if (!loaded) { $('notice').textContent = '请先连接 Google 表格再新增预订。'; return; }
   editing = data.bookings.find(b => b.ID === id) || null;
   draftId = editing?.ID || uuid();
   form.reset();
@@ -1037,7 +1043,7 @@ function openBooking(id, cage, customer) {
   $('custResults').innerHTML = '';
   if (customer) linkCustomer(customer, true); else showLinked();
   $('hours').textContent = hoursText();
-  $('editorTitle').textContent = editing ? 'Edit booking' : 'New booking';
+  $('editorTitle').textContent = editing ? '编辑预订' : '新预订';
   $('formError').textContent = '';
   renderPayments();
   calculate();
@@ -1045,7 +1051,7 @@ function openBooking(id, cage, customer) {
 }
 function showLinked() {
   const c = data.customers.find(x => x.ID === form.elements['Customer ID'].value);
-  $('custLinked').innerHTML = c ? `<div class="linked"><span>Existing customer: <strong>${esc(c.Name)}</strong> · ${esc(c.Phone)}${c.Pets ? ' · pets: ' + esc(c.Pets) : ''}</span><button type="button" class="small" id="unlink">Not this customer</button></div>` : '';
+  $('custLinked').innerHTML = c ? `<div class="linked"><span>已有顾客：<strong>${esc(c.Name)}</strong> · ${esc(c.Phone)}${c.Pets ? ' · 宠物：' + esc(c.Pets) : ''}</span><button type="button" class="small" id="unlink">不是这位顾客</button></div>` : '';
   $('petList').innerHTML = c ? String(c.Pets || '').split(',').map(p => p.trim()).filter(Boolean).map(p => `<option value="${esc(p)}">`).join('') : '';
   phoneHint();
 }
@@ -1064,7 +1070,7 @@ function linkCustomer(c, fillPet) {
 function phoneHint() {
   const key = phoneKey_(form.elements.Phone.value), linked = form.elements['Customer ID'].value;
   const match = !linked && key.length >= 7 ? data.customers.find(c => phoneKey_(c.Phone) === key) : null;
-  $('phoneHint').innerHTML = match ? `This number belongs to <strong>${esc(match.Name)}</strong>. <button type="button" class="small" data-link="${esc(match.ID)}">Use their details</button>` : '';
+  $('phoneHint').innerHTML = match ? `这个号码属于 <strong>${esc(match.Name)}</strong>。<button type="button" class="small" data-link="${esc(match.ID)}">使用此顾客资料</button>` : '';
 }
 function currentRate(b) {
   const s = settings(), keep = editing && editing.Size === b.Size;
@@ -1077,7 +1083,7 @@ function currentRate(b) {
 // Staff remarks are internal and are never included.
 function breakdownText(b, p, paid) {
   const n = `${p.nights} night${p.nights === 1 ? '' : 's'}`;
-  const when = s => prettyDay(String(s).slice(0, 10), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const when = s => enDay(String(s).slice(0, 10));
   const cat = b.Size === 'Cat';
   const lines = ['*BOARDING PAYMENT BREAKDOWN*',
     `📅 Check-in: ${when(b['Check in'])}`,
@@ -1100,7 +1106,7 @@ function calculate() {
   const p = b['Check in'] && b['Check out'] ? price_(b, rate, extraPet, s) : null;
   const wa = $('whatsapp');
   if (!p || !Number.isFinite(p.nights) || p.nights < 1 || !Number.isFinite(rate)) {
-    $('breakdown').value = 'Choose valid stay dates and a pet type.';
+    $('breakdown').value = '请选择有效的住宿日期和宠物类型。';
     wa.classList.add('off'); wa.href = '#';
     return;
   }
@@ -1116,8 +1122,8 @@ function renderPayments() {
   $('paymentsBox').hidden = !editing;
   if (!editing) return;
   const list = data.payments.filter(p => p['Booking ID'] === editing.ID);
-  $('paymentList').innerHTML = list.map(p => `<div class="item"><span><strong>${money(p['Amount RM'])}</strong> · ${esc(p.Method)}${p.Note ? ' · ' + esc(p.Note) : ''}<br><span class="muted">${pretty(p['Received at'])}</span></span>
-    <button type="button" class="small" data-pay="${esc(p.ID)}">Edit</button></div>`).join('') || '<p class="muted">No payments recorded.</p>';
+  $('paymentList').innerHTML = list.map(p => `<div class="item"><span><strong>${money(p['Amount RM'])}</strong> · ${esc(METHOD_LABEL[p.Method] || p.Method)}${p.Note ? ' · ' + esc(p.Note) : ''}<br><span class="muted">${pretty(p['Received at'])}</span></span>
+    <button type="button" class="small" data-pay="${esc(p.ID)}">编辑</button></div>`).join('') || '<p class="muted">还没有付款记录。</p>';
 }
 
 /* ---------- Stay dates (booking form) ---------- */
@@ -1138,9 +1144,9 @@ function syncStay(quiet) {
   form.elements['Check out'].value = stayEnd ? stayEnd + 'T' + $('outTime').value : '';
   const short = d => prettyDay(d, { weekday: 'short', day: 'numeric', month: 'short' });
   const n = stayStart && stayEnd ? dayNum_(stayEnd) - dayNum_(stayStart) : 0;
-  $('staySummary').textContent = !stayStart ? 'Tap the check-in day.'
-    : !stayEnd ? `Check-in ${short(stayStart)} — now tap the checkout day.`
-    : `${short(stayStart)} → ${short(stayEnd)} · ${n} night${n === 1 ? '' : 's'}`;
+  $('staySummary').textContent = !stayStart ? '请点入住日。'
+    : !stayEnd ? `入住 ${short(stayStart)} — 现在请点退房日。`
+    : `${short(stayStart)} → ${short(stayEnd)} · ${n} 晚`;
   if (!quiet) calculate();
 }
 $('inTime').addEventListener('input', () => syncStay());
@@ -1154,8 +1160,8 @@ form.onsubmit = async e => {
   e.preventDefault();
   $('save').disabled = true;
   try {
-    if (!stayStart || !stayEnd) throw Error('Choose the stay dates on the calendar: tap the check-in day, then the checkout day.');
-    if (!$('inTime').value || !$('outTime').value) throw Error('Enter the check-in and checkout times.');
+    if (!stayStart || !stayEnd) throw Error('请在日历上选择住宿日期：先点入住日，再点退房日。');
+    if (!$('inTime').value || !$('outTime').value) throw Error('请填写入住和退房时间。');
     const input = Object.fromEntries(new FormData(form));
     input.ID = draftId;
     input.Version = editing?.Version || 0;
@@ -1169,7 +1175,7 @@ $('custSearch').oninput = () => {
   const q = $('custSearch').value;
   $('custResults').innerHTML = q.trim().length < 2 ? '' : (data.customers.filter(c => matches(q, c.Name, c.Phone, c.Pets)).slice(0, 6)
     .map(c => `<button type="button" class="small" data-link="${esc(c.ID)}"><strong>${esc(c.Name)}</strong>&nbsp;· ${esc(c.Phone)}${c.Pets ? ' · ' + esc(c.Pets) : ''}</button>`).join('')
-    || '<p class="muted">No existing customer found — fill in the details below and they will be saved as a new customer.</p>');
+    || '<p class="muted">找不到已有顾客 — 填写以下资料后会保存为新顾客。</p>');
 };
 $('editor').addEventListener('click', e => {
   const link = e.target.closest('[data-link]');
@@ -1179,11 +1185,11 @@ $('editor').addEventListener('click', e => {
   if (pay) openPayment(data.payments.find(p => p.ID === pay.dataset.pay));
 });
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('breakdown').value); $('formError').textContent = 'Payment breakdown copied.'; }
-  catch { $('breakdown').focus(); $('breakdown').select(); $('formError').textContent = 'Text selected. Choose Copy from your device menu.'; }
+  try { await navigator.clipboard.writeText($('breakdown').value); $('formError').textContent = '付款明细已复制。'; }
+  catch { $('breakdown').focus(); $('breakdown').select(); $('formError').textContent = '文字已选取，请用手机选单复制。'; }
 };
 $('whatsapp').onclick = e => {
-  if ($('whatsapp').classList.contains('off')) { e.preventDefault(); $('formError').textContent = 'Enter the owner\'s phone number and valid stay dates first.'; }
+  if ($('whatsapp').classList.contains('off')) { e.preventDefault(); $('formError').textContent = '请先填写主人电话和有效的住宿日期。'; }
 };
 
 function openPayment(p) {
@@ -1191,7 +1197,7 @@ function openPayment(p) {
   paymentId = p?.ID || uuid();
   $('payForm').reset();
   if (p) { $('payForm').elements.amount.value = p['Amount RM']; $('payForm').elements.method.value = p.Method; $('payForm').elements.note.value = p.Note || ''; }
-  $('payTitle').textContent = p ? 'Edit payment' : 'Record payment received';
+  $('payTitle').textContent = p ? '编辑付款' : '记录已收款项';
   $('payDelete').hidden = !p;
   $('payError').textContent = '';
   $('payDialog').showModal();
@@ -1211,7 +1217,7 @@ $('payForm').onsubmit = async e => {
   } catch (err) { $('payError').textContent = err.message; } finally { button.disabled = false; }
 };
 $('payDelete').onclick = async () => {
-  if (!paymentEdit || !(await askConfirm(`Delete this payment of ${money(paymentEdit['Amount RM'])}?`, 'Delete payment', true))) return;
+  if (!paymentEdit || !(await askConfirm(`删除这笔 ${money(paymentEdit['Amount RM'])} 的付款？`, '删除付款', true))) return;
   $('payDelete').disabled = true;
   try { data = await call('deletePayment', paymentEdit.ID); $('payDialog').close(); afterPayment(); }
   catch (err) { $('payError').textContent = err.message; } finally { $('payDelete').disabled = false; }
@@ -1225,24 +1231,24 @@ function openCustomer(c) {
   f.reset();
   if (c) for (const k of ['Name', 'Phone', 'Email', 'Pets', 'Notes']) f.elements[k].value = c[k] || '';
   f.elements.Phone.value = f.elements.Phone.value.replace(/\D/g, '');
-  $('customerTitle').textContent = c ? c.Name : 'New customer';
+  $('customerTitle').textContent = c ? c.Name : '新顾客';
   $('customerError').textContent = '';
   const stays = c ? customerBookings(c) : [];
   const counted = stays.filter(b => b.Status !== 'Cancelled');
   const row = (label, value) => `<div class="row"><span>${label}</span><strong>${value}</strong></div>`;
   $('customerSummary').innerHTML = c ? `
     <div class="sumGrid">
-      <div class="sumBox"><h3>Contact</h3>
-        ${row('Phone', `<a href="tel:${esc(String(c.Phone).replace(/[^\d+]/g, ''))}">${esc(c.Phone)}</a>`)}
-        ${row('Email', esc(c.Email || '—'))}${row('Pets', esc(c.Pets || '—'))}</div>
-      <div class="sumBox"><h3>History</h3>
-        ${row('Stays', counted.length)}${row('Last stay', counted[0] ? pretty(counted[0]['Check in']) : '—')}
-        ${row('Total value of stays', money(counted.reduce((n, b) => n + (Number(b['Total RM']) || 0), 0)))}</div>
-      ${c.Notes ? `<div class="sumBox"><h3>Notes</h3><p class="note">${esc(c.Notes)}</p></div>` : ''}
+      <div class="sumBox"><h3>联络</h3>
+        ${row('电话', `<a href="tel:${esc(String(c.Phone).replace(/[^\d+]/g, ''))}">${esc(c.Phone)}</a>`)}
+        ${row('电邮', esc(c.Email || '—'))}${row('宠物', esc(c.Pets || '—'))}</div>
+      <div class="sumBox"><h3>记录</h3>
+        ${row('住宿次数', counted.length)}${row('上次住宿', counted[0] ? pretty(counted[0]['Check in']) : '—')}
+        ${row('住宿总价值', money(counted.reduce((n, b) => n + (Number(b['Total RM']) || 0), 0)))}</div>
+      ${c.Notes ? `<div class="sumBox"><h3>备注</h3><p class="note">${esc(c.Notes)}</p></div>` : ''}
     </div>
-    <div class="actions"><button type="button" class="primary" id="customerEdit">Edit customer</button><button type="button" id="customerBook">New booking for this customer</button></div>` : '';
+    <div class="actions"><button type="button" class="primary" id="customerEdit">编辑顾客</button><button type="button" id="customerBook">为此顾客新增预订</button></div>` : '';
   showCustomerForm(!c);
-  $('customerBookings').innerHTML = c ? (stays.map(bookingRow).join('') || '<p class="muted">No stays yet.</p>') : '<p class="muted">Save the customer first.</p>';
+  $('customerBookings').innerHTML = c ? (stays.map(bookingRow).join('') || '<p class="muted">还没有住宿记录。</p>') : '<p class="muted">请先保存顾客。</p>';
   $('customerDialog').showModal();
 }
 function showCustomerForm(editMode) {
@@ -1277,9 +1283,9 @@ function openCage(c, sec) {
   f.elements.Floor.value = floor;
   const sizes = c ? cageSizes(c) : floor === 'Cat' ? ['Cat'] : floor === 'Ground' ? ['Small'] : ['Medium', 'Large'];
   for (const box of f.querySelectorAll('[name="Sizes"]')) box.checked = sizes.includes(box.value);
-  $('cageTitle').textContent = c ? 'Edit cage ' + c.Cage : 'Add cage';
+  $('cageTitle').textContent = c ? '编辑笼位 ' + c.Cage : '新增笼位';
   $('cageDelete').hidden = !c;
-  $('cageNote').textContent = c ? 'Renaming a cage also updates all of its bookings.' : '';
+  $('cageNote').textContent = c ? '更改笼位编号时，它的所有预订也会一起更新。' : '';
   $('cageError').textContent = '';
   $('cageDialog').showModal();
 }
@@ -1293,7 +1299,7 @@ $('cageForm').onsubmit = async e => {
   } catch (err) { $('cageError').textContent = err.message; } finally { button.disabled = false; }
 };
 $('cageDelete').onclick = async () => {
-  if (!cageEdit || !(await askConfirm(`Delete cage ${cageEdit.Cage}? Past bookings keep their records.`, 'Delete cage', true))) return;
+  if (!cageEdit || !(await askConfirm(`删除笼位 ${cageEdit.Cage}？以前的预订记录会保留。`, '删除笼位', true))) return;
   $('cageDelete').disabled = true;
   try { data = await call('deleteCage', cageEdit.Cage); $('cageDialog').close(); render(); }
   catch (err) { $('cageError').textContent = err.message; } finally { $('cageDelete').disabled = false; }
@@ -1315,19 +1321,19 @@ $('pricesForm').onsubmit = async e => {
   try {
     data = await call('saveRates', { rates, settings: values });
     pricesDirty = false; render();
-    $('pricesError').textContent = 'Prices saved.';
+    $('pricesError').textContent = '价格已保存。';
   } catch (err) { $('pricesError').textContent = err.message; } finally { button.disabled = false; }
 };
 
 async function quickStatus(id, status, errorEl) {
   const b = data.bookings.find(x => x.ID === id);
-  const verb = status === 'Checked in' ? 'Check in' : 'Check out';
-  if (!b || !(await askConfirm(`${verb} ${b.Pet} (${b.Cage})?`, verb))) return false;
+  const verb = status === 'Checked in' ? '办理入住' : '办理退房';
+  if (!b || !(await askConfirm(`为 ${b.Pet}（${b.Cage}）${verb}？`, verb))) return false;
   // Instant: update the screen first, save in the background, undo if Google refuses.
-  const before = data, done = status === 'Checked in' ? 'checked in' : 'checked out';
+  const before = data, done = status === 'Checked in' ? '已入住' : '已退房';
   data = { ...data, bookings: data.bookings.map(x => (x.ID === id ? { ...x, Status: status } : x)) };
   render();
-  toast(`Saving… ${b.Pet} ${done}`);
+  toast(`保存中… ${b.Pet} ${done}`);
   saving++;
   try {
     const fresh = await call('saveBooking', { ...b, Status: status });
@@ -1338,7 +1344,7 @@ async function quickStatus(id, status, errorEl) {
   } catch (err) {
     saving--;
     data = before; render();
-    toast(`✗ Not saved — ${b.Pet} was not ${done}`);
+    toast(`✗ 未保存 — ${b.Pet} 没有变成${done}`);
     (errorEl || $('notice')).textContent = err.message;
     return false;
   }
@@ -1357,42 +1363,42 @@ function openView(id) {
   viewing = b;
   const p = bookingPrice(b), paid = Number(b['Paid RM']) || 0;
   const row = (label, value, cls) => `<div class="row ${cls || ''}"><span>${label}</span><strong>${value}</strong></div>`;
-  const n = `${p.nights} night${p.nights === 1 ? '' : 's'}`;
+  const n = `${p.nights} 晚`;
   const customer = data.customers.find(c => c.ID === b['Customer ID']);
   const payments = data.payments.filter(x => x['Booking ID'] === b.ID);
-  const type = b.Size === 'Cat' ? (p.pets > 1 ? p.pets + ' cats' : 'Cat') : SIZE_LABEL[b.Size] || b.Size;
+  const type = b.Size === 'Cat' ? (p.pets > 1 ? p.pets + ' 只猫' : '猫') : SIZE_LABEL[b.Size] || b.Size;
   $('viewBody').innerHTML = `
     <div class="sumHead"><h2>${esc(b.Pet)}</h2>${statusPill(b.Status)}</div>
-    <p class="sumSub">${esc(type)} · Cage ${esc(b.Cage)} · ${esc(SECTION_LABEL[sectionOf_(b, data.cages)] || '')}</p>
+     <p class="sumSub">${esc(type)} · 笼位 ${esc(b.Cage)} · ${esc(SECTION_LABEL[sectionOf_(b, data.cages)] || '')}</p>
     <div class="sumGrid">
-      <div class="sumBox"><h3>Stay</h3>
-        ${row('Check-in', pretty(b['Check in']))}${row('Checkout', pretty(b['Check out']))}${row('Length', n)}</div>
-      <div class="sumBox"><h3>Owner</h3>
+      <div class="sumBox"><h3>住宿</h3>
+        ${row('入住', pretty(b['Check in']))}${row('退房', pretty(b['Check out']))}${row('天数', n)}</div>
+      <div class="sumBox"><h3>主人</h3>
         <p class="big">${esc(b.Owner)}</p>
-        ${row('Phone', `<a href="tel:${esc(String(b.Phone).replace(/[^\d+]/g, ''))}">${esc(b.Phone)}</a>`)}
-        ${b.Email ? row('Email', esc(b.Email)) : ''}
-        ${customer ? `<button type="button" class="small" data-view-customer="${esc(customer.ID)}" style="margin-top:6px">Customer details</button>` : ''}</div>
-      <div class="sumBox"><h3>Charges</h3>
-        ${row(`Boarding (${n} × ${money(p.nightly)})`, money(p.boarding))}
-        ${p.care > 0 ? row(`Additional care (${n} × ${money(p.care)})`, money(p.careTotal)) : ''}
-        ${p.grooming > 0 ? row('Basic grooming', money(p.grooming)) : ''}
-        ${p.others > 0 ? row('Others', money(p.others)) : ''}
-        ${row('Total', money(p.total), 'total')}</div>
-      <div class="sumBox"><h3>Payment</h3>
-        ${row('Deposit required', money(p.deposit))}
-        ${row('Received', money(paid))}
-        ${row('Balance due', money(p.total - paid), p.total - paid > 0 ? 'due' : '')}
-        ${payments.length ? '<div style="margin-top:6px">' + payments.map(x => `<div class="row"><span>${pretty(x['Received at'])} · ${esc(x.Method)}</span><strong>${money(x['Amount RM'])}</strong></div>`).join('') + '</div>' : ''}</div>
-      ${String(b['Care notes'] || '').trim() ? `<div class="sumBox"><h3>Care notes</h3><p class="note">${esc(b['Care notes'])}</p></div>` : ''}
-      ${String(b['Extra remarks'] || '').trim() ? `<div class="sumBox"><h3>Extra charge remarks</h3><p class="note">${esc(b['Extra remarks'])}</p></div>` : ''}
+        ${row('电话', `<a href="tel:${esc(String(b.Phone).replace(/[^\d+]/g, ''))}">${esc(b.Phone)}</a>`)}
+        ${b.Email ? row('电邮', esc(b.Email)) : ''}
+        ${customer ? `<button type="button" class="small" data-view-customer="${esc(customer.ID)}" style="margin-top:6px">顾客资料</button>` : ''}</div>
+      <div class="sumBox"><h3>收费</h3>
+        ${row(`住宿（${n} × ${money(p.nightly)}）`, money(p.boarding))}
+        ${p.care > 0 ? row(`额外照顾（${n} × ${money(p.care)}）`, money(p.careTotal)) : ''}
+        ${p.grooming > 0 ? row('基本美容', money(p.grooming)) : ''}
+        ${p.others > 0 ? row('其他', money(p.others)) : ''}
+        ${row('总额', money(p.total), 'total')}</div>
+      <div class="sumBox"><h3>付款</h3>
+        ${row('需付订金', money(p.deposit))}
+        ${row('已收', money(paid))}
+        ${row('待收余额', money(p.total - paid), p.total - paid > 0 ? 'due' : '')}
+        ${payments.length ? '<div style="margin-top:6px">' + payments.map(x => `<div class="row"><span>${pretty(x['Received at'])} · ${esc(METHOD_LABEL[x.Method] || x.Method)}</span><strong>${money(x['Amount RM'])}</strong></div>`).join('') + '</div>' : ''}</div>
+      ${String(b['Care notes'] || '').trim() ? `<div class="sumBox"><h3>照顾备注</h3><p class="note">${esc(b['Care notes'])}</p></div>` : ''}
+      ${String(b['Extra remarks'] || '').trim() ? `<div class="sumBox"><h3>额外收费备注</h3><p class="note">${esc(b['Extra remarks'])}</p></div>` : ''}
     </div>`;
   // Contact owner: opens a WhatsApp chat with the owner, no message pre-filled.
   const num = waNumber_(b.Phone), chat = num ? ['https:', '', 'wa.me', num].join('/') : '';
   $('viewActions').innerHTML = `
-    <button type="button" class="primary" id="viewEdit">Edit booking</button>
-    ${b.Status === 'Booked' ? `<button type="button" data-view-act="Checked in">Check in</button>` : ''}
-    ${b.Status === 'Checked in' ? `<button type="button" data-view-act="Checked out">Check out</button>` : ''}
-    ${chat ? `<a class="button wa" target="_blank" rel="noopener" href="${esc(chat)}">Contact owner</a>` : ''}`;
+    <button type="button" class="primary" id="viewEdit">编辑预订</button>
+    ${b.Status === 'Booked' ? `<button type="button" data-view-act="Checked in">办理入住</button>` : ''}
+    ${b.Status === 'Checked in' ? `<button type="button" data-view-act="Checked out">办理退房</button>` : ''}
+    ${chat ? `<a class="button wa" target="_blank" rel="noopener" href="${esc(chat)}">联络主人</a>` : ''}`;
   $('viewError').textContent = '';
   if (!$('viewer').open) $('viewer').showModal();
 }
@@ -1495,18 +1501,18 @@ $('grid').onclick = async e => {
   if (!card) return;
   const cage = data.cages.find(c => c.Cage === card.dataset.cage);
   if (card.dataset.booking) openView(card.dataset.booking);
-  else if (cage && isDisabled(cage)) $('notice').textContent = `Cage ${cage.Cage} is disabled. Tap ✅ Enable on the card to use it again.`;
+  else if (cage && isDisabled(cage)) $('notice').textContent = `笼位 ${cage.Cage} 已停用。点卡片上的 ✅ 启用 即可再使用。`;
   else openBooking(null, card.dataset.cage);
 };
 $('grid').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.cage')) { e.preventDefault(); e.target.click(); } };
 async function toggleCage(name, disable, button) {
-  if (disable && !(await askConfirm(`Disable cage ${name}? It can't be booked until you enable it again.`, 'Disable cage', true))) return;
+  if (disable && !(await askConfirm(`停用笼位 ${name}？重新启用前不能预订。`, '停用笼位', true))) return;
   $('notice').textContent = '';
   // Instant: a cage with a current or upcoming booking can't be disabled — say so straight away;
   // otherwise update the screen at once and let Google double-check in the background.
   if (disable) {
     const busyB = data.bookings.filter(x => x.Cage === name && isActive(x)).sort((x, y) => x['Check in'].localeCompare(y['Check in']));
-    if (busyB.length) { $('notice').textContent = `Cage ${name} has a current or upcoming booking (${busyB[0].Pet}, ${String(busyB[0]['Check in']).slice(0, 10)}). Move or cancel it first.`; return; }
+    if (busyB.length) { $('notice').textContent = `笼位 ${name} 有目前或即将的预订（${busyB[0].Pet}，${String(busyB[0]['Check in']).slice(0, 10)}）。请先移动或取消该预订。`; return; }
   }
   const before = data;
   data = { ...data, cages: data.cages.map(c => (c.Cage === name ? { ...c, Disabled: disable ? true : '' } : c)) };
@@ -1516,7 +1522,7 @@ async function toggleCage(name, disable, button) {
     const fresh = await call('setCageDisabled', { Cage: name, disabled: disable });
     saving--;
     applyData(fresh);
-    toast(`✓ Cage ${name} ${disable ? 'disabled' : 'enabled'}`);
+    toast(`✓ 笼位 ${name} ${disable ? '已停用' : '已启用'}`);
   } catch (err) {
     saving--;
     data = before; render();
@@ -1531,7 +1537,7 @@ $('day').value = today();
 // Open straight onto Today: use data sent with the page if there is any, otherwise ask Google once.
 async function start() {
   if (window.INITIAL_DATA) applyData(window.INITIAL_DATA);
-  else { $('notice').textContent = 'Loading bookings…'; await refresh(); }
+  else { $('notice').textContent = '正在加载预订…'; await refresh(); }
 }
 start();
 setInterval(() => { if (!saving && !document.querySelector('dialog[open]')) refresh(); }, 60000);
